@@ -24,7 +24,7 @@ import { TranslateModule, TranslateService } from '@ngx-translate/core';
   imports: [IonContent, IonHeader, IonToolbar, IonTitle, IonButtons, IonBackButton, IonButton, IonIcon, IonFooter, CommonModule, CurrencyPipe, RouterLink, TranslateModule],
 })
 export class CartPage {
-  private cart = inject(CartService);
+  protected readonly cart = inject(CartService);
   private router = inject(Router);
   private translateService = inject(TranslateService);
   private modeService = inject(ModeService);
@@ -81,6 +81,10 @@ export class CartPage {
     return this.cart.getTotal();
   }
 
+  get itemCount(): number {
+    return this.items.reduce((count, item) => count + (item.quantity || 1), 0);
+  }
+
   get isMinimumMet(): boolean {
     // Dine-in orders have no minimum — guests are already at the table.
     if (this.modeService.isDineIn) return true;
@@ -115,12 +119,5 @@ export class CartPage {
   ingredientsList(item: CartItem): string {
     if (!item || !item.ingredients || !item.ingredients.length) return '';
     return item.ingredients.map(i => this.getItemName(i.name)).join(', ');
-  }
-
-  // Compute item price including extras
-  itemPrice(item: CartItem): number {
-    if (!item) return 0;
-    const extras = (item.ingredients || []).reduce((s, e) => s + (e.price || 0), 0);
-    return (item.basePrice || 0) + extras;
   }
 }

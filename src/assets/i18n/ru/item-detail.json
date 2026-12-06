@@ -38,6 +38,8 @@
     "CUSTOMIZABLE": "Можно настроить с дополнительными ингредиентами."
   },
   "TOTAL": "Итого",
+  "DECREASE_QUANTITY": "Уменьшить количество",
+  "INCREASE_QUANTITY": "Увеличить количество",
   "ADD_TO_CART": "Добавить в корзину",
   "NOT_AVAILABLE": "Детали товара с ID {{id}} недоступны.",
   "VALIDATION": {

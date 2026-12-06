@@ -38,6 +38,8 @@
     "CUSTOMIZABLE": "Може се прилагодити додатним састојцима."
   },
   "TOTAL": "Укупно",
+  "DECREASE_QUANTITY": "Смањи количину",
+  "INCREASE_QUANTITY": "Повећај количину",
   "ADD_TO_CART": "Додај у корпу",
   "NOT_AVAILABLE": "Детаљи за артикал са ID {{id}} нису доступни.",
   "VALIDATION": {

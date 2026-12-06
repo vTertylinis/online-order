@@ -11,7 +11,7 @@
   @if (items.length) {
     <div class="cart-summary-bar">
       <ion-icon name="bag-handle-outline"></ion-icon>
-      <span>{{ items.length }} {{ items.length === 1 ? ('cart.ITEM_SINGULAR' | translate) : ('cart.ITEM_PLURAL' | translate) }}</span>
+      <span>{{ itemCount }} {{ itemCount === 1 ? ('cart.ITEM_SINGULAR' | translate) : ('cart.ITEM_PLURAL' | translate) }}</span>
       @if (isDineIn && tableNumber) {
         <span class="table-chip">
           <ion-icon name="cube-outline"></ion-icon>
@@ -25,7 +25,7 @@
           <div class="cart-card-main">
             <div class="cart-card-head">
               <h3 class="cart-name">{{ getItemName(it.name) }}</h3>
-              <div class="cart-price">{{ itemPrice(it) | currency:'EUR' }}</div>
+              <div class="cart-price">{{ cart.getLineTotal(it) | currency:'EUR' }}</div>
             </div>
             <ul class="cart-meta">
               @if (it.size && (it.id === 3 || it.id === 4 || it.id === 5 || it.id === 6 || it.id === 13)) {

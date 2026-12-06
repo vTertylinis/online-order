@@ -133,11 +133,12 @@ export class CartService {
     }
   }
 
+  getLineTotal(item: CartItem): number {
+    const extras = (item.ingredients || []).reduce((sum, extra) => sum + (extra.price || 0), 0);
+    return ((item.basePrice || 0) + extras) * (item.quantity || 1);
+  }
+
   getTotal(): number {
-    return this.activeItems.reduce((sum, it) => {
-      const extras = (it.ingredients || []).reduce((s, e) => s + (e.price || 0), 0);
-      const price  = (it.basePrice || 0) + extras;
-      return sum + price * (it.quantity || 1);
-    }, 0);
+    return this.activeItems.reduce((sum, item) => sum + this.getLineTotal(item), 0);
   }
 }

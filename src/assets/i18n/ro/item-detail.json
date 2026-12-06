@@ -38,6 +38,8 @@
     "CUSTOMIZABLE": "Poate fi personalizat cu ingrediente suplimentare."
   },
   "TOTAL": "Total",
+  "DECREASE_QUANTITY": "Scade cantitatea",
+  "INCREASE_QUANTITY": "Crește cantitatea",
   "ADD_TO_CART": "Adăugați în coș",
   "NOT_AVAILABLE": "Detaliile pentru produsul cu ID {{id}} nu sunt disponibile.",
   "VALIDATION": {

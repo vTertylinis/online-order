@@ -90,6 +90,7 @@ export class ItemDetailPage {
   size: string = 'SINGLE';
   showSizeOptions: boolean = false;
   comments: string = '';
+  quantity = 1;
   ingredients: Array<{ name: string; price: number; selected?: boolean }> =
     DEFAULT_INGREDIENTS.map((i) => ({ name: i.name, price: i.price }));
   searchTerm: string = '';
@@ -208,6 +209,7 @@ export class ItemDetailPage {
     this.sweetness = 'PLAIN';
     this.size = 'SINGLE';
     this.comments = '';
+    this.quantity = 1;
     // refresh filtered lists after resets
     this.filterIngredients();
     this.filterSweetIngredients();
@@ -273,17 +275,19 @@ export class ItemDetailPage {
       || this.showSweetExtras;
   }
 
+  private get basePrice(): number {
+    const price = this.modeService.isDineIn
+      ? this.item?.dineInPrice ?? this.item?.price
+      : this.item?.price;
+    return (price ?? 0) + (this.size === 'DOUBLE' ? 0.5 : 0);
+  }
+
   get totalPrice(): number {
-    // Use dine-in override price when present, otherwise fall back to the standard price.
-    const baseItemPrice = (this.modeService.isDineIn && this.item?.dineInPrice != null)
-      ? this.item.dineInPrice
-      : (this.item?.price || 0);
-    let base = baseItemPrice;
-    // If the user selected the double size, add 0.5 to the base price
-    if (this.size === 'DOUBLE') {
-      base += 0.5;
-    }
-    return base + this.extrasTotal + this.sweetExtrasTotal;
+    return (this.basePrice + this.extrasTotal + this.sweetExtrasTotal) * this.quantity;
+  }
+
+  changeQuantity(delta: -1 | 1) {
+    this.quantity = Math.max(1, this.quantity + delta);
   }
 
   onSweetnessChange(event: any) {
@@ -351,20 +355,15 @@ export class ItemDetailPage {
       }
     });
     const allExtras = [...selectedSavory, ...selectedSweet, ...selectedSoftDrinks];
-    // Use dine-in price as the base when applicable.
-    const baseItemPrice = (this.modeService.isDineIn && this.item.dineInPrice != null)
-      ? this.item.dineInPrice
-      : (this.item.price || 0);
-    const basePrice = baseItemPrice + (this.size === 'DOUBLE' ? 0.5 : 0);
     const cartItem = {
       id: this.item.id,
       name: this.item.name,
-      basePrice: basePrice,
+      basePrice: this.basePrice,
       sweetness: this.item.category === 'COFFEES' ? this.sweetness : undefined,
       size: this.showSizeOptions ? this.size : undefined,
       ingredients: allExtras,
       comments: this.comments,
-      quantity: 1,
+      quantity: this.quantity,
     };
     this.cart.add(cartItem);
     // Navigate back to the mode-appropriate home page.
