@@ -38,6 +38,8 @@
     "CUSTOMIZABLE": "Kann mit zusätzlichen Zutaten angepasst werden."
   },
   "TOTAL": "Gesamt",
+  "DECREASE_QUANTITY": "Menge verringern",
+  "INCREASE_QUANTITY": "Menge erhöhen",
   "ADD_TO_CART": "In den Warenkorb",
   "NOT_AVAILABLE": "Details für den Artikel mit der ID {{id}} sind nicht verfügbar.",
   "VALIDATION": {
