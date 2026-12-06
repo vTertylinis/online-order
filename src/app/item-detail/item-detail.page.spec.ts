@@ -2,8 +2,9 @@ import { provideZoneChangeDetection } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { ActivatedRoute, Router, convertToParamMap, provideRouter } from '@angular/router';
 import { provideIonicAngular } from '@ionic/angular/standalone';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import { afterEach, expect, it, vi } from 'vitest';
+import elItemDetail from '../../assets/i18n/el/item-detail.json';
 import { CartService } from '../services/cart.service';
 import { ConfigService } from '../services/config.service';
 import { ModeService } from '../services/mode.service';
@@ -26,14 +27,23 @@ it('adds two identically customized sweet crepes with one cart action', async ()
       { provide: ModeService, useValue: { isDineIn: false } },
     ],
   }).compileComponents();
+  const translate = TestBed.inject(TranslateService);
+  translate.setTranslation('el', { 'item-detail': elItemDetail });
+  translate.use('el');
   const navigate = vi.spyOn(TestBed.inject(Router), 'navigate').mockResolvedValue(true);
   const fixture = TestBed.createComponent(ItemDetailPage);
   fixture.autoDetectChanges();
   await fixture.whenStable();
 
   const page = fixture.nativeElement as HTMLElement;
+  const actionBar = page.querySelector<HTMLElement>('.action-bar')!;
+  actionBar.style.width = '320px';
+  const quantity = page.querySelector<HTMLElement>('.item-quantity')!;
   const [decrease, increase] = page.querySelectorAll<HTMLButtonElement>('.item-quantity button');
   const addButton = page.querySelector<HTMLIonButtonElement>('.add-btn')!;
+  expect(quantity.getBoundingClientRect().right).toBeLessThan(addButton.getBoundingClientRect().left);
+  expect(quantity.getBoundingClientRect().bottom).toBeGreaterThan(addButton.getBoundingClientRect().top);
+  expect(actionBar.getBoundingClientRect().height).toBeLessThanOrEqual(72);
   const ingredientNames = ['SWE_MERENTA', 'SWE_MPISKOTO', 'SWE_MPANANA'];
   expect(decrease.disabled).toBe(true);
   expect(addButton.disabled).toBe(true);

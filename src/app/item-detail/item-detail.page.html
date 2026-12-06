@@ -267,33 +267,28 @@
 @if (item && orderingAvailable) {
   <ion-footer class="action-footer ion-no-border">
     <div class="action-bar">
-      <div class="item-quantity" role="group" aria-labelledby="item-quantity-label">
-        <span id="item-quantity-label" class="quantity-label">{{ 'cart.QUANTITY' | translate }}</span>
-        <div class="qty-controls">
-          <button type="button" class="qty-btn"
-            [attr.aria-label]="'item-detail.DECREASE_QUANTITY' | translate"
-            [disabled]="quantity === 1"
-            (click)="changeQuantity(-1)">
-            <ion-icon name="remove-outline" aria-hidden="true"></ion-icon>
-          </button>
-          <span class="qty-value" aria-live="polite">{{ quantity }}</span>
-          <button type="button" class="qty-btn"
-            [attr.aria-label]="'item-detail.INCREASE_QUANTITY' | translate"
-            (click)="changeQuantity(1)">
-            <ion-icon name="add-outline" aria-hidden="true"></ion-icon>
-          </button>
-        </div>
-      </div>
-      <div class="total-block">
-        <span class="total-label">{{ 'item-detail.TOTAL' | translate }}</span>
-        <span class="total-value">{{ totalPrice | currency:'EUR' }}</span>
+      <div class="qty-controls item-quantity" role="group" [attr.aria-label]="'cart.QUANTITY' | translate">
+        <button type="button" class="qty-btn"
+          [attr.aria-label]="'item-detail.DECREASE_QUANTITY' | translate"
+          [disabled]="quantity === 1"
+          (click)="changeQuantity(-1)">
+          <ion-icon name="remove-outline" aria-hidden="true"></ion-icon>
+        </button>
+        <span class="qty-value" aria-live="polite">{{ quantity }}</span>
+        <button type="button" class="qty-btn"
+          [attr.aria-label]="'item-detail.INCREASE_QUANTITY' | translate"
+          (click)="changeQuantity(1)">
+          <ion-icon name="add-outline" aria-hidden="true"></ion-icon>
+        </button>
       </div>
       <ion-button class="add-btn"
         shape="round"
         (click)="addToCart()"
         [disabled]="!canAddToCart">
-        <ion-icon slot="start" name="cart-outline"></ion-icon>
-        {{ 'item-detail.ADD_TO_CART' | translate }}
+        <span class="add-btn-content">
+          <span>{{ 'item-detail.ADD_TO_CART' | translate }}</span>
+          <span class="total-value">{{ totalPrice | currency:'EUR' }}</span>
+        </span>
       </ion-button>
     </div>
   </ion-footer>
